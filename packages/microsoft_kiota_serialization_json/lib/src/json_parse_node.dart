@@ -84,6 +84,12 @@ class JsonParseNode implements ParseNode {
   @override
   Iterable<T> getCollectionOfPrimitiveValues<T>() {
     final result = <T>[];
+    if (_node case final String base64String when _isA<T, int>()) {
+      if (base64String.isEmpty) {
+        return result;
+      }
+      return base64Decode(base64String).cast<T>();
+    }
     if (_node case final List<dynamic> items) {
       if (_isA<T, bool>()) {
         return _castPrimitive<T>(items, 'bool');
