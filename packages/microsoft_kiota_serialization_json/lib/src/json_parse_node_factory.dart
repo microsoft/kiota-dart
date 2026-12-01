@@ -5,6 +5,9 @@ part of '../microsoft_kiota_serialization_json.dart';
 /// Content types are normalized to their base media type, allowing optional
 /// parameters (such as `charset` or `odata.metadata`) and surrounding whitespace.
 class JsonParseNodeFactory implements ParseNodeFactory {
+  /// Creates a new [JsonParseNodeFactory].
+  JsonParseNodeFactory();
+
   @override
   ParseNode getRootParseNode(String contentType, Uint8List content) {
     final mediaType = contentType.split(';').first.trim().toLowerCase();

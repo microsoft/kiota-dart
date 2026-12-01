@@ -3,7 +3,9 @@ part of '../microsoft_kiota_serialization_json.dart';
 /// A helper to get a [Type] from a nullable generic parameter.
 typedef _TypeOf<T> = T;
 
+/// The [ParseNode] implementation for JSON content.
 class JsonParseNode implements ParseNode {
+  /// Creates a new [JsonParseNode] wrapping the decoded JSON [_node].
   JsonParseNode(this._node);
 
   final dynamic _node;
