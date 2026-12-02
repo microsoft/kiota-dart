@@ -364,6 +364,25 @@ void main() {
       },
     );
 
+    test('Get collection of int values decodes base64 string', () {
+      final jsonParseNode = JsonParseNode(jsonDecode('"SGVsbG8="'));
+
+      final values = jsonParseNode.getCollectionOfPrimitiveValues<int>();
+
+      expect(values, equals([72, 101, 108, 108, 111]));
+    });
+
+    test(
+      'Get collection of int values returns empty for empty base64 string',
+      () {
+        final jsonParseNode = JsonParseNode(jsonDecode('""'));
+
+        final values = jsonParseNode.getCollectionOfPrimitiveValues<int>();
+
+        expect(values, isEmpty);
+      },
+    );
+
     test(
       'Get collection of primitive values fails for mixed types (complex)',
       () {
