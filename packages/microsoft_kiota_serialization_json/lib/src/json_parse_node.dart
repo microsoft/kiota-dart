@@ -281,6 +281,10 @@ class JsonParseNode implements ParseNode {
   TimeOnly? getTimeOnlyValue() =>
       _node == null ? null : _parseTimeOnlyValue(_node.toString());
 
+  /// Converts a decoded JSON [node] into its [UntypedNode] representation.
+  ///
+  /// Objects and arrays are converted recursively. Throws [ArgumentError] if
+  /// [node] contains a value that JSON cannot represent.
   UntypedNode? getUntypedValue(dynamic node) {
     if (node == null) {
       return const UntypedNull();

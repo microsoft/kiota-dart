@@ -1,3 +1,4 @@
+/// Provides the default request adapter and serializers for Kiota clients.
 library microsoft_kiota_bundle;
 
 import 'package:microsoft_kiota_abstractions/microsoft_kiota_abstractions.dart';

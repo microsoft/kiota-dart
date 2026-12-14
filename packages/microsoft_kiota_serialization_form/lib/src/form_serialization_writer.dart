@@ -4,6 +4,8 @@ part of '../microsoft_kiota_serialization_form.dart';
 /// encoded string.
 class FormSerializationWriter implements SerializationWriter {
   final StringBuffer _buffer = StringBuffer();
+
+  /// Whether an object is currently being written; nested objects are unsupported.
   bool writingObject = false;
 
   @override
