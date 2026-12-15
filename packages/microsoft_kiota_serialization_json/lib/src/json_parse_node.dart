@@ -284,7 +284,7 @@ class JsonParseNode implements ParseNode {
   /// Converts a decoded JSON [node] into its [UntypedNode] representation.
   ///
   /// Objects and arrays are converted recursively. Throws [ArgumentError] if
-  /// [node] contains a value that JSON cannot represent.
+  /// [node] contains a value of an unsupported type.
   UntypedNode? getUntypedValue(dynamic node) {
     if (node == null) {
       return const UntypedNull();
