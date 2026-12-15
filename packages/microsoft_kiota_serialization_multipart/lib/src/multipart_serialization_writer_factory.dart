@@ -6,6 +6,9 @@ part of '../microsoft_kiota_serialization_multipart.dart';
 /// parameters (such as `boundary`) and surrounding whitespace.
 class MultipartSerializationWriterFactory
     implements SerializationWriterFactory {
+  /// Creates a factory for multipart serialization writers.
+  MultipartSerializationWriterFactory();
+
   @override
   SerializationWriter getSerializationWriter(String contentType) {
     final mediaType = contentType.split(';').first.trim().toLowerCase();

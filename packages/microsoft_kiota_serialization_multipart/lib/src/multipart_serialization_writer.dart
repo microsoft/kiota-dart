@@ -1,8 +1,13 @@
 part of '../microsoft_kiota_serialization_multipart.dart';
 
+/// Writes the parts of a multipart payload supplied by [MultipartBody].
 class MultipartSerializationWriter implements SerializationWriter {
+  /// Creates a writer for multipart payloads.
+  MultipartSerializationWriter();
+
   final Uint8Buffer _buffer = Uint8Buffer();
 
+  /// Prefix used in errors for values this writer cannot serialize.
   final errorMessagePrefix = 'Multipart serialization does not support writing';
 
   @override
